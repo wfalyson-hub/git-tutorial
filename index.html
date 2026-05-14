@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>待办事项</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>待办事项</h1>
+      <p class="subtitle">记录今天要做的事</p>
+    </header>
+
+    <form class="add-form" id="addForm" autocomplete="off">
+      <label class="sr-only" for="todoInput">新任务</label>
+      <input
+        type="text"
+        id="todoInput"
+        name="todo"
+        placeholder="输入任务后按回车或点击添加…"
+        maxlength="200"
+      />
+      <button type="submit" class="btn btn-primary">添加</button>
+    </form>
+
+    <div class="toolbar">
+      <span class="count" id="countText">0 项任务</span>
+      <div class="filters" role="tablist" aria-label="筛选">
+        <button type="button" class="filter active" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button type="button" class="filter" data-filter="active" role="tab" aria-selected="false">未完成</button>
+        <button type="button" class="filter" data-filter="completed" role="tab" aria-selected="false">已完成</button>
+      </div>
+      <button type="button" class="btn btn-ghost" id="clearCompleted" hidden>清除已完成</button>
+    </div>
+
+    <ul class="todo-list" id="todoList" aria-live="polite"></ul>
+
+    <p class="empty" id="emptyState">还没有任务，在上方添加一条吧。</p>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
